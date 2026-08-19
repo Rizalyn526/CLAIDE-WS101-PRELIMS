@@ -1,23 +1,27 @@
 :root {
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --text: #1a1a2e;
-  --text-muted: #6b7280;
-  --accent: #00b5cc;
-  --accent-dark: #0891a8;
-  --border: #e2e4e9;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --bg: #f4f0e8;
+  --surface: #fffdf8;
+  --surface-raised: #ffffff;
+  --text: #202b2d;
+  --text-muted: #697476;
+  --accent: #d85c3e;
+  --accent-dark: #b7432c;
+  --border: #d9d3c7;
+  --shadow: 0 12px 28px rgba(42, 46, 39, 0.1);
+  --glow: rgba(216, 92, 62, 0.18);
 }
 
 [data-theme="dark"] {
-  --bg: #14151f;
-  --surface: #1e1f2e;
-  --text: #f0f0f5;
-  --text-muted: #a0a3b1;
-  --accent: #00d9f5;
-  --accent-dark: #00b5cc;
-  --border: #2f3142;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --bg: #182527;
+  --surface: #213437;
+  --surface-raised: #294044;
+  --text: #f3eee3;
+  --text-muted: #a9b8b4;
+  --accent: #f08a62;
+  --accent-dark: #ffad84;
+  --border: #3c5557;
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  --glow: rgba(240, 138, 98, 0.2);
 }
 
 * {
@@ -26,8 +30,24 @@
 
 body {
   margin: 0;
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--text);
   transition: background 0.2s ease, color 0.2s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: radial-gradient(rgba(32, 43, 45, 0.08) 0.7px, transparent 0.7px);
+  background-size: 7px 7px;
+  z-index: -1;
+}
+
+button,
+input {
+  font: inherit;
 }
